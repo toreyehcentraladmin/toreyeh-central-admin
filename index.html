@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#12382c">
+<meta name="description" content="TOREYEH Central Admin — private owner dashboard for connected websites.">
+<title>TOREYEH CENTRAL ADMIN</title>
+<link rel="stylesheet" href="style.css">
+<script src="config.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<div id="appLoading" class="loading-screen"><div class="brandmark">T</div><p>Checking secure admin session…</p></div>
+
+<main id="loginView" class="shell auth-shell" hidden>
+  <header class="topbar">
+    <div class="brand"><div class="brandmark">T</div><div><div class="brandname">TOREYEH CENTRAL</div><div class="brandtag">Private website management</div></div></div>
+    <div class="top-actions"><div class="pill">MASTER ADMIN</div></div>
+  </header>
+  <section class="login-card">
+    <div class="login-emblem" aria-hidden="true">盾</div>
+    <p class="eyebrow">PRIVATE OWNER ACCESS</p>
+    <h1>Master Admin Login</h1>
+    <p class="login-copy">Sign in to access your private central control.</p>
+    <form id="loginForm" autocomplete="on">
+      <div class="field"><label for="loginEmail">Admin email</label><input id="loginEmail" name="email" type="email" autocomplete="username" placeholder="Enter your admin email" required></div>
+      <div class="field"><label for="loginSecret">Admin Secret</label><input id="loginSecret" name="secret" type="password" autocomplete="current-password" placeholder="Enter your private login secret" required></div>
+      <button class="btn login-button" id="loginButton" type="submit">Secure Login</button>
+    </form>
+    <p class="security-note">Your Secret is sent directly to the secure API and is never saved in this website.</p>
+    <p id="loginError" class="error-message" role="alert" hidden></p>
+  </section>
+  <footer class="footer"><span>TOREYEH CENTRAL ADMIN</span><span>Private owner access only</span></footer>
+</main>
+
+<main id="dashboardView" class="shell" hidden>
+  <header class="topbar">
+    <div class="brand"><div class="brandmark">T</div><div><div class="brandname">TOREYEH CENTRAL</div><div class="brandtag">Private website management</div></div></div>
+    <div class="top-actions">
+      <div class="pill"><span class="owner-dot"></span>Owner workspace</div>
+      <button class="btn secondary small" id="themeButton" type="button">Dark mode</button>
+      <button class="btn danger small" id="logoutButton" type="button">Logout</button>
+    </div>
+  </header>
+
+  <nav class="main-nav" aria-label="Main navigation">
+    <button class="nav-button active" data-page="dashboard" type="button">Dashboard</button>
+    <button class="nav-button" data-page="websites" type="button">Websites</button>
+    <button class="nav-button" data-page="settings" type="button">Settings</button>
+  </nav>
+
+  <section id="page-dashboard" class="page active" aria-label="Dashboard">
+    <h1>Project Management Dashboard</h1>
+    <section class="frame" aria-label="Central website management">
+      <div class="master">
+        <svg class="shield" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 5 54 14v17c0 14-9 24-22 29C19 55 10 45 10 31V14L32 5Z" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><path d="m22 32 7 7 14-16" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h2>MASTER ADMIN — OWNER ONLY</h2>
+        <p>Your private central control</p>
+      </div>
+      <div class="arrow" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 4v21M7 17l9 9 9-9" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+      <div class="system-status" aria-live="polite">
+        <div class="status-card"><span class="status-label">API STATUS</span><strong id="apiStatus">Checking…</strong></div>
+        <div class="status-card"><span class="status-label">VERSION</span><strong id="apiVersion">—</strong></div>
+        <div class="status-card"><span class="status-label">DATABASE</span><strong id="databaseStatus">—</strong></div>
+        <div class="status-card"><span class="status-label">AUTHENTICATION</span><strong id="authStatus">—</strong></div>
+      </div>
+      <div class="status-actions"><span id="healthUpdated" class="muted-small">Live API health</span><button class="btn secondary small" id="refreshHealth" type="button">Refresh status</button></div>
+
+      <div class="grid">
+        <button class="site-card" type="button" data-site="shop"><svg class="site-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="19" stroke="currentColor" stroke-width="4"/><path d="M5 24h38M24 5c6 6 9 12 9 19s-3 13-9 19c-6-6-9-13-9-19S18 11 24 5Z" stroke="currentColor" stroke-width="3.5"/></svg><h3>TOREYEH SHOP</h3><p>Individual Manage</p><div class="card-foot"><i class="status-dot"></i> Connection required</div></button>
+        <button class="site-card" type="button" data-site="livestock"><svg class="site-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="19" stroke="currentColor" stroke-width="4"/><path d="M5 24h38M24 5c6 6 9 12 9 19s-3 13-9 19c-6-6-9-13-9-19S18 11 24 5Z" stroke="currentColor" stroke-width="3.5"/></svg><h3>BOSASO LIVESTOCK</h3><p>Individual Manage</p><div class="card-foot"><i class="status-dot"></i> Connection required</div></button>
+        <button class="site-card" type="button" data-site="portfolio"><svg class="site-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="19" stroke="currentColor" stroke-width="4"/><path d="M5 24h38M24 5c6 6 9 12 9 19s-3 13-9 19c-6-6-9-13-9-19S18 11 24 5Z" stroke="currentColor" stroke-width="3.5"/></svg><h3>CV / PORTFOLIO</h3><p>Individual Manage</p><div class="card-foot"><i class="status-dot"></i> Connection required</div></button>
+        <button class="site-card" type="button" data-site="other"><svg class="site-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="19" stroke="currentColor" stroke-width="4"/><path d="M5 24h38M24 5c6 6 9 12 9 19s-3 13-9 19c-6-6-9-13-9-19S18 11 24 5Z" stroke="currentColor" stroke-width="3.5"/></svg><h3>OTHER WEBSITES</h3><p>Individual Manage</p><div class="card-foot"><i class="status-dot"></i> Add or connect</div></button>
+      </div>
+    </section>
+  </section>
+
+  <section id="page-websites" class="page" hidden>
+    <h1>Websites</h1>
+    <section class="panel active">
+      <div class="panel-head"><div><h2>Website directory</h2><div class="panel-sub">Manage the website entries connected to this dashboard.</div></div></div>
+      <div id="websiteDirectory" class="directory-list"></div>
+      <div class="section-title">Add another website</div>
+      <div class="field"><label for="newName">Website name</label><input id="newName" type="text" placeholder="Enter website name"></div>
+      <div class="field"><label for="newUrl">Website URL</label><input id="newUrl" type="url" placeholder="https://example.com"></div>
+      <button class="btn" id="addWebsite" type="button">Add website</button>
+      <p class="muted-small">Website entries are saved in this browser only. They are not yet stored in the central API.</p>
+    </section>
+  </section>
+
+  <section id="page-settings" class="page" hidden>
+    <h1>Central Settings</h1>
+    <section class="panel active">
+      <div class="panel-head"><div><h2>System settings</h2><div class="panel-sub">Private dashboard preferences and API connection checks.</div></div></div>
+      <div class="settings-row"><div><strong>Language / Luuqad</strong><span>Dashboard interface language</span></div><select id="languageSelect" aria-label="Dashboard language"><option value="en">English</option><option value="so">Somali</option></select></div>
+      <div class="settings-row"><div><strong>Appearance</strong><span>Light or dark dashboard theme</span></div><button class="btn secondary small" id="settingsThemeButton" type="button">Toggle theme</button></div>
+      <div class="section-title">Backend connection</div>
+      <div class="notice"><strong>API connection:</strong> <span id="settingsApiUrl"></span><br>Health status is public. Administrative endpoints require a valid signed-in session.</div>
+      <div class="panel-actions settings-actions"><button class="btn" id="testDbButton" type="button">Test DB</button><button class="btn secondary" id="refreshSettingsHealth" type="button">Refresh API status</button></div>
+      <pre id="dbResult" class="result-box" aria-live="polite">Database test has not been run.</pre>
+      <p class="muted-small">Test DB calls the protected GET /db-check endpoint. It does not modify database records.</p>
+    </section>
+  </section>
+
+  <section class="panel" id="managePanel" aria-live="polite" hidden>
+    <div class="panel-head"><div><h2 id="panelTitle">Website management</h2><div class="panel-sub" id="panelSubtitle">Connect this website to enable central controls.</div></div><button class="btn secondary small" id="closePanel" type="button">Close</button></div>
+    <div class="notice"><strong>Connection setup required.</strong><br>This page is the individual management entry for the selected website. The website must be securely integrated before its products, orders, settings or other data can be controlled here. No remote changes are claimed until that integration is completed.</div>
+    <div class="section-title">Connection setup</div>
+    <div class="field"><label for="siteUrl">Website address (URL)</label><input id="siteUrl" type="url" placeholder="https://example.com" autocomplete="url"></div>
+    <div class="panel-actions"><button class="btn" id="saveSite" type="button">Save website details</button><button class="btn secondary" id="openSite" type="button">Open website</button><button class="btn danger" id="deleteWebsite" type="button">Delete Website</button></div>
+    <div class="section-title">Central management status</div>
+    <div class="connect-list"><div class="connect-item"><div><strong>Owner access</strong><span>Single master owner model</span></div><span>Protected session</span></div><div class="connect-item"><div><strong>Remote control</strong><span>Requires secure website connector</span></div><span>Not active</span></div></div>
+  </section>
+  <footer class="footer"><span>TOREYEH CENTRAL ADMIN</span><span>Private owner dashboard · Secure API session</span></footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+</body>
+</html>
